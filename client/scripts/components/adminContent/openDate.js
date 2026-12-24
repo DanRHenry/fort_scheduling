@@ -110,7 +110,7 @@ export async function openDate(
     "click",
     handleAddNewTimeToAllDatesSubmitBtnClick,
   );
-  newTimeEntryAddToAllDatesBtn.innerText = "+++";
+  newTimeEntryAddToAllDatesBtn.innerText = "+ \u2191";
 
   for (let i = 0; i < startTimeOptions.length; i++) {
     const startTimeOption = document.createElement("option");

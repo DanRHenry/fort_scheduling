@@ -4,7 +4,7 @@ import { buildEvent } from "./buildEvent.js";
 import { getAllUserData } from "./fetches/getAllUserData.js";
 import { updateUserProfile } from "../userContent/fetches/updateUserProfile.js";
 
-export async function buildAdminHomepage(serverURL, data) {
+export async function buildAdminHomepage(serverURL, data, adminID) {
   const body = document.querySelector("body");
     body.replaceChildren();
 
@@ -181,7 +181,6 @@ export async function buildAdminHomepage(serverURL, data) {
     window.location.reload();
   });
 
-
   const newEventSection = document.createElement("div")
   newEventSection.id = "newEventSection"
 
@@ -192,8 +191,10 @@ export async function buildAdminHomepage(serverURL, data) {
 
   newEventSection.append(newEventInputForm)
 
-  adminPageContainer.append(logoutBtn, newEventSection);
 
+  adminPageContainer.append(logoutBtn)
+
+  adminPageContainer.append(newEventSection);
 
   const eventData = await getAllEventsByAdmin(serverURL, sessionStorage.token);
 
@@ -244,7 +245,8 @@ export async function buildAdminHomepage(serverURL, data) {
       eventData,
       serverURL,
       allUsers,
-      eventListenerStatusObject
+      eventListenerStatusObject,
+      adminID
     );
   }
 }

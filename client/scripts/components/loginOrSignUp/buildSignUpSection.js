@@ -8,6 +8,7 @@ export async function buildSignUpSection(serverURL) {
   const signupForm = document.createElement("div");
   signupForm.id = "signupForm";
 
+  //----------------------------- 
   const userNameLabel = document.createElement("label");
   userNameLabel.setAttribute("for", "userNameField");
   userNameLabel.innerText = "Name";
@@ -263,27 +264,9 @@ export async function buildSignUpSection(serverURL) {
   passwordOneField.name = "passwordOneField";
   passwordOneField.required = "true";
   passwordOneField.placeholder = "enter password";
-  passwordOneField.addEventListener("change", () => {
-    if (passwordOneField.value?.length > 0) {
-      document.getElementById("passwordTwoField").placeholder =
-        "confirm password";
-    } else {
-      document.getElementById("passwordTwoField").placeholder = "";
-    }
-  });
 
   const showPasswordOne = document.createElement("button");
   showPasswordOne.innerText = "show";
-  showPasswordOne.addEventListener("click", (e) => {
-    e.preventDefault();
-    if (passwordOneField.type === "password") {
-      passwordOneField.type = "text";
-      showPasswordOne.innerText = "hide";
-    } else {
-      passwordOneField.type = "password";
-      showPasswordOne.innerText = "show";
-    }
-  });
 
   const passwordTwoLabel = document.createElement("label");
   passwordTwoLabel.setAttribute("for", "passwordTwoField");
@@ -297,16 +280,6 @@ export async function buildSignUpSection(serverURL) {
 
   const showPasswordTwo = document.createElement("button");
   showPasswordTwo.innerText = "show";
-  showPasswordTwo.addEventListener("click", (e) => {
-    e.preventDefault();
-    if (passwordTwoField.type === "password") {
-      passwordTwoField.type = "text";
-      showPasswordTwo.innerText = "hide";
-    } else {
-      passwordTwoField.type = "password";
-      showPasswordTwo.innerText = "show";
-    }
-  });
 
   const passwordFieldSubmitBtn = document.createElement("button");
   passwordFieldSubmitBtn.innerText = "Submit";
@@ -336,6 +309,39 @@ export async function buildSignUpSection(serverURL) {
   signupSection.append(signupForm);
 
   document.getElementsByTagName("body")[0].append(signupSection);
+
+
+  //------------------------- Event Listeners ------------------------------
+    showPasswordOne.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (passwordOneField.type === "password") {
+      passwordOneField.type = "text";
+      showPasswordOne.innerText = "hide";
+    } else {
+      passwordOneField.type = "password";
+      showPasswordOne.innerText = "show";
+    }
+  });
+
+    showPasswordTwo.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (passwordTwoField.type === "password") {
+      passwordTwoField.type = "text";
+      showPasswordTwo.innerText = "hide";
+    } else {
+      passwordTwoField.type = "password";
+      showPasswordTwo.innerText = "show";
+    }
+  });
+
+  passwordOneField.addEventListener("change", () => {
+    if (passwordOneField.value?.length > 0) {
+      document.getElementById("passwordTwoField").placeholder =
+        "confirm password";
+    } else {
+      document.getElementById("passwordTwoField").placeholder = "";
+    }
+  });
 
   userNameSection.addEventListener("submit", (e) => {
     e.preventDefault();

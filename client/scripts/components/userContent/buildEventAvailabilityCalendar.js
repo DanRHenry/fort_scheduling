@@ -89,7 +89,8 @@ export async function buildEventAvailabilityCalendar(serverURL, event, userData)
           console.log("block ID: ", this.id);
           console.log(title)
           console.log(userData)
-          openAvailabilityWindow(serverURL, event, title, userData);
+          console.log("here clicky")
+          openAvailabilityWindow(serverURL, event, title, userData, block);
         });
       } else {
         const title = `${months[current.getMonth()]} ${date}, ${year}`
@@ -101,6 +102,7 @@ export async function buildEventAvailabilityCalendar(serverURL, event, userData)
           // console.log(title)
           // console.log(event)
           // console.log(userData.user.events)
+          console.log("here clicky clicky")
           openAvailabilityWindow(serverURL, event, title, userData, block);
         });
 
@@ -133,7 +135,9 @@ export async function buildEventAvailabilityCalendar(serverURL, event, userData)
 
   eventWindow.append(eventHeader,calendar);
 
-  document.getElementsByTagName("body")[0].append(eventWindow);
+  // document.getElementsByTagName("body")[0].append(eventWindow);
+
+  document.getElementById("singerPage").append(eventWindow)
 
   function padDateElement(element) {
     if (element.toString().length < 2) {

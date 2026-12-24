@@ -19,7 +19,7 @@ loginForm.addEventListener("submit", (e) => {
   handleLogin(serverURL, email, password);
 });
 
-signupButton.addEventListener("click", (e) => {
+signupButton?.addEventListener("click", (e) => {
   e.preventDefault();
   buildSignUpSection(serverURL);
 });

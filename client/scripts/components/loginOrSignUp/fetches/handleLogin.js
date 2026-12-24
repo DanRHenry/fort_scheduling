@@ -20,17 +20,18 @@ export async function handleLogin(serverURL, email, password) {
 
     const data = await res.json();
 
+    console.log("user data fetch: ", data)
     if (data.message === "User not found.") {
       buildSignUpSection(serverURL);
     } else if (data.message === "Login successful!") {
       console.log("login response: ", data);
       if (data.user.role === "admin") {
         sessionStorage.token = data.token;
-        buildAdminHomepage(serverURL, data)
+        buildAdminHomepage(serverURL, data, data.user._id)
       }
       else if (data.user.role === "singer") {
         sessionStorage.token = data.token
-        buildUserHomepage(data, serverURL)
+        buildUserHomepage(data, serverURL, data.user._id)
       }
     }
   } catch (err) {

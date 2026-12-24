@@ -7,20 +7,27 @@ import { joinEvent } from "./fetches/joinEvent.js";
 import { buildEventAvailabilityCalendar } from "./buildEventAvailabilityCalendar.js";
 // import {getUserInformation} from "./fetches/getUserInformation.js"
 
-export async function buildUserHomepage(userData, serverURL) {
+export async function buildUserHomepage(userData, serverURL, userID) {
     console.log(userData);
+
+    const singerPage = document.createElement("div")
+    singerPage.id = "singerPage"
+
   const body = document.getElementsByTagName("body")[0];
   //   console.log(body)
 
   body.replaceChildren();
+  
   const logoutBtn = document.createElement("button");
   logoutBtn.innerText = "Log Out";
   logoutBtn.addEventListener("click", () => {
     sessionStorage.removeItem("token");
-
+    
     window.location.reload();
   });
+
   body.append(logoutBtn);
+  body.append(singerPage)
   const imageForm = document.createElement("form");
   imageForm.name = "imageForm";
   imageForm.id = "imageForm";
@@ -60,16 +67,8 @@ export async function buildUserHomepage(userData, serverURL) {
     buildSelectProfilePhoto();
   }
 
-  if (data.imgURL) {
-    const imageURL = await getPhoto(serverURL, data.imgURL, data._id);
-    const profileImage = document.createElement("img");
-    profileImage.id = "profileImage";
-    profileImage.src = imageURL;
-    body.append(profileImage);
-  }
-
-  const userInformationSection = document.createElement("div");
-  userInformationSection.id = "userInformationSection";
+  const userInformation = document.createElement("div");
+  userInformation.id = "userInformation";
 
   for (let element of Object.keys(data)) {
     let ignoreList = [
@@ -120,7 +119,7 @@ export async function buildUserHomepage(userData, serverURL) {
 
       information.addEventListener("click", handleInformationClick);
 
-      userInformationSection.append(informationLabel, information);
+      userInformation.append(informationLabel, information);
     }
   }
   const userName = document.createElement("div");
@@ -159,7 +158,21 @@ export async function buildUserHomepage(userData, serverURL) {
   if (!data.bio) {
     biographySection.append(bioInputForm, submitBioBtn);
   }
-  body.append(imageForm, userInformationSection, biographySection);
+
+  const userInformationSection = document.createElement("div")
+  userInformationSection.id = "userInformationSection"
+
+  userInformationSection.append(userInformation)
+
+  if (data.imgURL) {
+    const imageURL = await getPhoto(serverURL, data.imgURL, data._id);
+    const profileImage = document.createElement("img");
+    profileImage.id = "profileImage";
+    profileImage.src = imageURL;
+    userInformationSection.append(profileImage);
+  }
+
+  singerPage.append(imageForm, userInformationSection, biographySection);
 
   function handleInformationClick() {
     let input;
@@ -270,7 +283,7 @@ export async function buildUserHomepage(userData, serverURL) {
       profileImage.id = "profileImage";
       profileImage.src = imageURL;
 
-      body.append(profileImage);
+      userInformationSection.append(profileImage);
       // const confirmProfilePhotoBtn = document.createElement("button");
       // confirmProfilePhotoBtn.innerText = "Confirm Profile Photo";
       // confirmProfilePhotoBtn.id = "confirmProfilePhotoBtn";
@@ -287,7 +300,7 @@ export async function buildUserHomepage(userData, serverURL) {
       document.getElementById("imageForm").style.display = "none";
     });
 
-    body.append(selectPhoto);
+    singerPage.append(selectPhoto);
   }
 
   async function handleBioParagraphClick() {
@@ -351,6 +364,9 @@ export async function buildUserHomepage(userData, serverURL) {
     }
   }
   // console.log("userData: ",userData)
+
+  // eventsList.addEventListener("")
+  singerPage.append(eventsListLabel, eventsList);
 
   eventsList.addEventListener("change", () => {
     const eventWindows = document.getElementsByClassName("eventWindows");
@@ -429,9 +445,4 @@ export async function buildUserHomepage(userData, serverURL) {
 
       }
   }
-  
-
-
-  // eventsList.addEventListener("")
-  body.append(eventsListLabel, eventsList);
 }

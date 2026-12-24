@@ -13,7 +13,7 @@ export async function buildSingerInformationWindow(serverURL, eventSingers,locat
     console.log(eventSingers[i])
 
     console.log(singer.events[eventID].schedules)
-    console.log(singerRow.id)
+    // console.log(singerRow.id)
 
     const singerName = document.createElement("div");
     singerName.innerText = singer.name;

@@ -1,8 +1,10 @@
 import { openEvent } from "./openEvent.js";
 import { closeEvent } from "./closeEvent.js";
 import { deleteEvent } from "./fetches/deleteEvent.js";
+import { buildChatWindow } from "../chat/buildChatWindow.js";
 
-export function buildEvent(event, eventData, serverURL, allUsers, eventListenerStatusObject) {
+
+export function buildEvent(event, eventData, serverURL, allUsers, eventListenerStatusObject, adminID) {
   if (!eventData) {
     eventData = undefined;
   }
@@ -51,8 +53,11 @@ export function buildEvent(event, eventData, serverURL, allUsers, eventListenerS
       serverURL,
       eventData,
       allUsers,
-      eventListenerStatusObject
+      eventListenerStatusObject,
+      adminID
     );
+
+    buildChatWindow(document.getElementById("adminPageContainer"), serverURL, event._id, adminID)
   }
 
   function handleCloseEvent() {

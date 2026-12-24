@@ -23,7 +23,7 @@ export async function handleConfirmAndSignUp(e, serverURL, signupObject){
       const data = await res.json();
 
       if ((data.message = "Success! User Created!" && data.role === "singer")) {
-        buildUserHomepage(data);
+        buildUserHomepage(data, serverURL, data.user._id);
       } else if ((data.message = "User Already Exists!")) {
         handleLogin(serverURL, signupObject.email, signupObject.password);
       }

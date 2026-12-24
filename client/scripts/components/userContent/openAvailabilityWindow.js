@@ -152,7 +152,22 @@ export async function openAvailabilityWindow(
 
   toggleAllRow.append(toggleAllLabel, toggleAllPreferredLabel, blank);
 
-  availabilityWindow.append(dateHeader, toggleAllRow, availabilityHeadersRow);
+
+  const dateHeaderRow = document.createElement("div")
+  dateHeaderRow.id = "dateHeaderRow"
+  const prevDateBtn = document.createElement("button")
+  prevDateBtn.id = "prevDateBtn"
+  prevDateBtn.innerText = "<-"
+  prevDateBtn.addEventListener("click", () => console.log("prevDateBtn clicked"))
+
+  const nextDateBtn = document.createElement("button")
+  nextDateBtn.id = "nextDateBtn"
+  nextDateBtn.innerText = "->"
+  nextDateBtn.addEventListener("click", () => console.log("nextDateBtn clicked"))
+
+  dateHeaderRow.append(prevDateBtn, dateHeader, nextDateBtn)
+
+  availabilityWindow.append(dateHeaderRow, toggleAllRow, availabilityHeadersRow);
 
   for (let i = 0; i < timeblocks.length; i++) {
     const scheduleSlot = document.createElement("div");

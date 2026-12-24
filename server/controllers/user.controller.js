@@ -181,7 +181,21 @@ router.patch("/update:id", requireValidation, async (req, res) => {
     // console.log(id);
 
     const update = req.body;
-    console.log("update: ",update);
+    // console.log("update: ",update);
+
+    // console.log("update informaion: ", update)
+    if (update.email) {
+      console.log("update email: ", update.email)
+
+      const findEmail = await User.findOne({email: update.email})
+
+      if (findEmail) {
+        const user = await User.findOne({_id: id})
+        console.log("user:  ", user)
+        // res.status()
+      }
+      console.log(findEmail)
+    }
 
     const findUser = await User.findOne({ _id: id });
 

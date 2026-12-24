@@ -158,6 +158,19 @@ font-size: clamp(8px, .7rem, 2rem);
     /* display: flex; */
     /* flex-direction: column; */
 }
+
+#userInformationSection{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    border: 1px solid red;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin: 1rem;
+    background-color: lightgray;
+}
+
 /* Administration Page */
 
 #dateContent{
@@ -397,6 +410,19 @@ button, select, input {
     text-align: center;
 }
 
+#singerPage{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#dateHeaderRow{
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
 .eventWindows{
     width: 80%;
     /* height: fit-content; */
@@ -482,4 +508,15 @@ button, select, input {
 h2{
     margin: 0;
     padding: 0;
+}
+
+#chatboxWindow{
+    width: 90%;
+    border: 1px solid black;
+}
+
+#chatMessagesSection{
+    height: 20rem;
+    overflow: wrap;
+    overflow-y: auto;
 }

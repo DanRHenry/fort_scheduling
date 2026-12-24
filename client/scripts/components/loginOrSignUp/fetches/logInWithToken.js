@@ -15,8 +15,8 @@ export async function logInWithToken(serverURL) {
     const data = await res.json();
     if (data.message === "Found User!") {
       data.user.role === "admin"
-        ? buildAdminHomepage(serverURL, data)
-        : buildUserHomepage(data, serverURL);
+        ? buildAdminHomepage(serverURL, data, data.user._id)
+        : buildUserHomepage(data, serverURL, data.user._id);
     }
     // console.log(data);
   } catch (err) {

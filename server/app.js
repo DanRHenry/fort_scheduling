@@ -9,6 +9,7 @@ const PORT = process.env.PORT;
 const userController = require("./controllers/user.controller")
 const eventsController = require("./controllers/events.controller")
 const storageController = require("./controllers/storage.controller")
+const chatController = require("./controllers/chat.controller")
 
 //middleware
 const requireValidation = require("./middleware/validate-session")
@@ -35,5 +36,7 @@ app.use(requireValidation)
 app.use("/events", eventsController)
 
 app.use("/storage", storageController)
+
+app.use("/chat", chatController)
 
 app.listen(PORT, () => console.log(`The fort scheduling backend is running on port ${PORT}`))
