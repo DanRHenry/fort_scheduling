@@ -519,6 +519,7 @@ h2{
     height: 20rem;
     overflow: wrap;
     overflow-y: auto;
+    padding: .5em;
 }
 
 #chatSelectionLine{
@@ -536,6 +537,15 @@ h2{
 }
 
 #chatInputField{
-    width: 100%;
+    width: 90%;
+    /* width: 100%; */
     /* border-radius: 10%; */
+}
+
+#chatboxWindow > div, #chatboxWindow > form{
+    margin-top: .5em;
+}
+
+#chatboxWindow > form{
+    margin-bottom: .5em;
 }
