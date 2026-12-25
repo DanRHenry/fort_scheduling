@@ -34,9 +34,9 @@ router.post("/upload", upload.single("file"), (req, res) => {
   }
 });
 
-router.get("/photolistings", async (req, res) => {
+router.get("/photolistings/:userID", async (req, res) => {
   try {
-    const userID = jwt.verify(req.headers.authorization, SECRET).id;
+    const userID = req.params.userID
 
     const userImageDir = `./uploads/${userID}`;
     if (fs.existsSync(userImageDir)) {

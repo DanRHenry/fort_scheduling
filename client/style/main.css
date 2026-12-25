@@ -520,3 +520,22 @@ h2{
     overflow: wrap;
     overflow-y: auto;
 }
+
+#chatSelectionLine{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#chatSelectionLine > label{
+    margin-left: 5%;
+}
+
+#chatInputForm{
+    text-align: center;
+}
+
+#chatInputField{
+    width: 100%;
+    /* border-radius: 10%; */
+}

@@ -4,8 +4,6 @@ import { searchForMessage } from "./fetches/searchForMessage.js";
 import { updateChat } from "./fetches/updateChat.js";
 
 export async function buildChatWindow(parent, serverURL, eventID, userID) {
-  // const chatMessages
-
   const chatboxWindow = document.createElement("div");
   chatboxWindow.id = "chatboxWindow";
 
@@ -30,15 +28,16 @@ export async function buildChatWindow(parent, serverURL, eventID, userID) {
   async function submitChatMessage(e) {
     e.preventDefault();
     try {
-      const chatSelectionLine = document.getElementById("chatSelectionLine")
+      const chatSelectionLine = document.getElementById("chatSelectionLine");
 
       let voicePart;
-      for (let i = 0; i < chatSelectionLine.children.length; i++){
+      for (let i = 0; i < chatSelectionLine.children.length; i++) {
         if (chatSelectionLine.children[i].checked) {
-          voicePart = chatSelectionLine.children[i].labels[0].innerText.toLowerCase()
+          voicePart =
+            chatSelectionLine.children[i].labels[0].innerText.toLowerCase();
         }
 
-        console.log(voicePart)
+        console.log(voicePart);
       }
       const date = new Date();
 
@@ -120,31 +119,66 @@ export async function buildChatWindow(parent, serverURL, eventID, userID) {
       "for",
       `${voiceParts[i]}_chat_selector`,
     );
+    chatSelectionButtonLabel.style.cursor = "pointer"
 
+    chatSelectionButtonLabel.addEventListener("click", getChatMessages);
     chatSelectionButton.addEventListener("change", getChatMessages);
 
     chatSelectionLine.append(chatSelectionButtonLabel, chatSelectionButton);
   }
 
-    chatboxWindow.append(chatSelectionLine, chatMessagesSection, chatInputForm);
+  chatboxWindow.append(chatSelectionLine, chatMessagesSection, chatInputForm);
+
+  let messageRetrievalLoop;
 
   async function getChatMessages(e) {
-    const selectedVoicePart = e.target.labels[0].innerText.toLowerCase();
-
     for (let i = 0; i < chatSelectionLine.children.length; i++) {
       chatSelectionLine.children[i].checked = false;
     }
     e.target.checked = true;
+    console.log(e.target.labels[0].innerText)
+    let selectionLineChildren = document.getElementById("chatSelectionLine").children
+    for (let item of selectionLineChildren) {
+      item.style.color = ""
+      item.style.fontWeight = ""
+      item.style.textDecoration = ""
+    }
+    e.target.labels[0].style.color = "blue"
+    e.target.labels[0].style.fontWeight = "bold"
+    e.target.labels[0].style.textDecoration = "underline"
 
-    document.querySelectorAll(
-      ".chatLines").forEach(line => line.remove())
+    startChatMessagesRefresh(false, e);
+    startChatMessagesRefresh(true, e);
+  }
 
+  let storedchat;
+
+  function startChatMessagesRefresh(flag, e) {
+    const selectedVoicePart = e.target.labels[0].innerText.toLowerCase();
+    fetchAndPopulateChatWindow(selectedVoicePart)
+    if (flag) {
+      messageRetrievalLoop = setInterval(async () => {
+        fetchAndPopulateChatWindow(selectedVoicePart)
+      }, 2000);
+    } else {
+      fetchAndPopulateChatWindow(selectedVoicePart)
+      clearInterval(messageRetrievalLoop);
+    }
+    return;
+  }
+
+  async function fetchAndPopulateChatWindow(selectedVoicePart) {
     const chat = await fetchMessages(serverURL, eventID, selectedVoicePart);
+    if (
+      chat.message === "Chats found!" &&
+      JSON.stringify(storedchat) !== JSON.stringify(chat)
+    ) {
+      storedchat = chat;
+      document.querySelectorAll(".chatLines").forEach((line) => line.remove());
 
-    if (chat.message === "Chats found!") {
       for (let i = 0; i < chat.chatEntries.length; i++) {
         const chatItem = chat.chatEntries[i];
-        console.log(chatItem.visible);
+
         if (chatItem.visible) {
           addChatMessageToChatWindow(chatItem);
         }

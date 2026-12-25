@@ -1,7 +1,8 @@
-export async function getPhotoListings(serverURL) {
+export async function getPhotoListings(serverURL,userID) {
   
   try {
-    const URL = `${serverURL}/storage/photolistings`
+    // const URL = `${serverURL}/storage/photolistings/${userID}`
+    const URL = `${serverURL}/storage/photolistings/${userID}`
 
     const res = await fetch(URL, {
         method: "GET",

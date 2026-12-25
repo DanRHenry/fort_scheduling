@@ -5,29 +5,30 @@ import { getPhoto } from "./fetches/getPhoto.js";
 import { getAllEvents } from "./fetches/getAllEvents.js";
 import { joinEvent } from "./fetches/joinEvent.js";
 import { buildEventAvailabilityCalendar } from "./buildEventAvailabilityCalendar.js";
+import { buildChatWindow } from "../chat/buildChatWindow.js";
 // import {getUserInformation} from "./fetches/getUserInformation.js"
 
 export async function buildUserHomepage(userData, serverURL, userID) {
-    console.log(userData);
+  console.log(userData);
 
-    const singerPage = document.createElement("div")
-    singerPage.id = "singerPage"
+  const singerPage = document.createElement("div");
+  singerPage.id = "singerPage";
 
   const body = document.getElementsByTagName("body")[0];
   //   console.log(body)
 
   body.replaceChildren();
-  
+
   const logoutBtn = document.createElement("button");
   logoutBtn.innerText = "Log Out";
   logoutBtn.addEventListener("click", () => {
     sessionStorage.removeItem("token");
-    
+
     window.location.reload();
   });
 
   body.append(logoutBtn);
-  body.append(singerPage)
+  body.append(singerPage);
   const imageForm = document.createElement("form");
   imageForm.name = "imageForm";
   imageForm.id = "imageForm";
@@ -57,7 +58,7 @@ export async function buildUserHomepage(userData, serverURL, userID) {
     uploadPicture(serverURL, formData);
   });
 
-  const pictureList = await getPhotoListings(serverURL);
+  const pictureList = await getPhotoListings(serverURL, userID);
   // console.log("pictureList: ", pictureList);
 
   const data = userData.user;
@@ -81,7 +82,7 @@ export async function buildUserHomepage(userData, serverURL, userID) {
       "adminNotes",
       "imgURL",
       "events",
-      "currentEvent"
+      "currentEvent",
     ];
     if (!ignoreList.includes(element)) {
       const informationLabel = document.createElement("label");
@@ -159,10 +160,10 @@ export async function buildUserHomepage(userData, serverURL, userID) {
     biographySection.append(bioInputForm, submitBioBtn);
   }
 
-  const userInformationSection = document.createElement("div")
-  userInformationSection.id = "userInformationSection"
+  const userInformationSection = document.createElement("div");
+  userInformationSection.id = "userInformationSection";
 
-  userInformationSection.append(userInformation)
+  userInformationSection.append(userInformation);
 
   if (data.imgURL) {
     const imageURL = await getPhoto(serverURL, data.imgURL, data._id);
@@ -291,8 +292,8 @@ export async function buildUserHomepage(userData, serverURL, userID) {
 
       // confirmProfilePhotoBtn.addEventListener("click", () => {
       // });
-        const updateObject = {imgURL: selectPhoto.value};
-        updateUserProfile(serverURL, data._id, updateObject);
+      const updateObject = { imgURL: selectPhoto.value };
+      updateUserProfile(serverURL, data._id, updateObject);
 
       document.getElementById("confirmProfilePhotoBtn")?.remove();
       // selectPhoto.after(confirmProfilePhotoBtn);
@@ -370,17 +371,28 @@ export async function buildUserHomepage(userData, serverURL, userID) {
 
   eventsList.addEventListener("change", () => {
     const eventWindows = document.getElementsByClassName("eventWindows");
-    document.getElementById("availabilityWindow")?.remove()
+    document.getElementById("availabilityWindow")?.remove();
     for (let eventWindow of eventWindows) {
       eventWindow.remove();
     }
 
     const selectedEvent = Array.from(eventsList.options).filter(
-      (option) => option.selected
+      (option) => option.selected,
     );
 
     const eventID = selectedEvent[0].id;
+    console.log(eventID);
 
+    buildChatWindow(
+      document.getElementById("singerPage"),
+      serverURL,
+      eventID,
+      userID,
+    );
+    const selectorDefault = `${userData.user.primaryPart.charAt(0).toUpperCase()}${userData.user.primaryPart.slice(1)}_chat_selector`
+    
+    document.getElementById(selectorDefault).click()
+    
     document.getElementById("joinEventButton")?.remove();
 
     if (selectedEvent[0].innerText !== "select") {
@@ -423,7 +435,7 @@ export async function buildUserHomepage(userData, serverURL, userID) {
           currentEvent: event._id,
         });
 
-        console.log("event: ",event)
+        console.log("event: ", event);
         buildEventAvailabilityCalendar(serverURL, event, userData);
         // open existing availability and calendar for editing
         // there should be a flag to turn off availability on the admin end
@@ -431,18 +443,18 @@ export async function buildUserHomepage(userData, serverURL, userID) {
     }
   });
 
+  if (userData.user.currentEvent) {
+    // console.log(userData.user.currentEvent)
+    const events = Array.from(eventsList.options);
 
-    if (userData.user.currentEvent) {
-      // console.log(userData.user.currentEvent)
-      const events = Array.from(eventsList.options)
+    // console.log(events)
+    const event = allEvents.filter(
+      (event) => event._id === userData.user.currentEvent,
+    );
 
-      // console.log(events)
-        const event = allEvents.filter((event) => event._id === userData.user.currentEvent);
-
-        // console.log(event[0]._id)
-      if (event[0]?._id === userData.user.currentEvent){
-        buildEventAvailabilityCalendar(serverURL, event[0], userData);
-
-      }
+    // console.log(event[0]._id)
+    if (event[0]?._id === userData.user.currentEvent) {
+      buildEventAvailabilityCalendar(serverURL, event[0], userData);
+    }
   }
 }
